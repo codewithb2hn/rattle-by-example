@@ -1,0 +1,35 @@
+# Rattle by Example
+
+What changes when you replace ≤ with < in a function contract? Both versions add one to an unsigned byte. Only one can keep its promise for every allowed input.
+
+Start with [the working function](01-contracts/examples/b2hn_good/src/lib.rt), then compare [the stricter contract](01-contracts/examples/b2hn_bad/src/lib.rt). The two source files differ by one symbol.
+
+| Input | Result | result ≤ 255 | result < 255 |
+| --- | --- | --- | --- |
+| 253 | 254 | true | true |
+| 254 | 255 | true | false |
+
+The caller must establish `x < 255`. The input 255 is excluded. The result 255 is possible. The upper bound alone would also allow a function that always returns zero, so it does not specify the exact answer.
+
+## Run the two checks
+
+Rattle is [Anthropic’s research preview](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56). Use a local x86-64 Linux environment with AVX2. Follow the [build prerequisites](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#getting-started), including Rustup, GCC, GNU tools and Bazelisk as `bazel`. Allow 32 GiB of memory and several hours for the initial bootstrap. Use the research toolchain only with trusted examples.
+
+From a fresh working directory, run
+
+```bash
+git clone https://github.com/codewithb2hn/rattle-by-example.git
+git clone https://github.com/anthropics/rattle.git
+git -C rattle checkout --detach 3237c1496bb7566637d2bacf51c67d8c984d4e56
+(cd rattle/antt && rustup target add x86_64-unknown-linux-musl)
+(cd rattle/rattle && ./bootstrap.sh)
+bash rattle-by-example/01-contracts/check.sh "$PWD/rattle"
+```
+
+If you already have that revision built, run the last line with the path to your Anthropic checkout. The script adds two example directories, checks each target and refuses to overwrite different files.
+
+The first build should succeed. The second should fail during the proof of the return condition on line 6. Look for the counterexample at `known.args.x` equal to 254. The wrapper succeeds only when **both** outcomes match. [Recorded output](01-contracts/run.json) includes excerpts, the revision and the hash of our local compiler.
+
+Read [the contract guide](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#contracts) for the meaning of each clause.
+
+Code with B2HN

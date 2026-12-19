@@ -1,0 +1,7 @@
+#[total]
+pub fn next(x: u8) -> u8
+    requires { x < 255 }
+    ensures { result < 255 }
+{
+    x + 1
+}
