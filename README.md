@@ -1,5 +1,7 @@
 # Rattle by Example
 
+[Watch the YouTube Short](https://youtube.com/shorts/640B_2d6VQc)
+
 What changes when you replace ≤ with < in a function contract? Both versions add one to an unsigned byte. Only one can keep its promise for every allowed input.
 
 Start with [the working function](01-contracts/examples/b2hn_good/src/lib.rt), then compare [the stricter contract](01-contracts/examples/b2hn_bad/src/lib.rt). The two source files differ by one symbol.
