@@ -13,6 +13,18 @@ Start with [the working function](01-contracts/examples/b2hn_good/src/lib.rt), t
 
 The caller must establish `x < 255`. The input 255 is excluded. The result 255 is possible. The upper bound alone would also allow a function that always returns zero, so it does not specify the exact answer.
 
+## Rattle video series
+
+Follow the [setup and verification guide](series/README.md) to run all ten examples. Six should pass and four should produce specific counterexamples.
+
+| Lesson | Source and commands |
+| --- | --- |
+| 01 · What is Rattle? | [Inclusive bound](series/b2hn_good/src/lib.rt) · [Strict bound](series/b2hn_bad/src/lib.rt) |
+| 02 · Build Rattle on Linux | [Setup](series/README.md#run-the-lessons) · [First checks](01-contracts/check.sh) |
+| 03 · How a broken counter passes | [Weak contract](series/b2hn_weak/src/lib.rt) · [Broken counter](series/b2hn_wrong/src/lib.rt) · [Exact successor](series/b2hn_exact/src/lib.rt) |
+| 04 · Read a failed proof | [Narrow inputs](series/b2hn_narrow/src/lib.rt) · [Failing caller](series/b2hn_caller/src/lib.rt) · [Corrected caller](series/b2hn_guard/src/lib.rt) |
+| 05 · Prevent overbooking | [Overbooking](series/b2hn_over/src/lib.rt) · [Seat counter](series/b2hn_seats/src/lib.rt) · [Python cross-check](series/count.py) |
+
 ## Run the two checks
 
 Rattle is [Anthropic’s research preview](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56). Use a local x86-64 Linux environment with AVX2. Follow the [build prerequisites](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#getting-started), including Rustup, GCC, GNU tools and Bazelisk as `bazel`. Allow 32 GiB of memory and several hours for the initial bootstrap. Use the research toolchain only with trusted examples.

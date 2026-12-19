@@ -1,0 +1,9 @@
+#[total]
+pub fn book(used: u8, seats: u8) -> u8
+    requires { used ≤ 100 }
+    requires { seats ≤ 100 - used }
+    ensures { result ≡ used + seats }
+    ensures { result ≤ 100 }
+{
+    used + seats
+}
